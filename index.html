@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Web Development Portfolio showcasing responsive design, CSS Grid, Flexbox, and accessible web architecture." />
+  <title>Suryansh Rai | Web Developer Portfolio</title>
+
+  <style>
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f4f6f9;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border-color: #e5e7eb;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --radius: 0.75rem;
+      --transition: 0.25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --border-color: #334155;
+      --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+   
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 55ch;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--card-shadow);
+    }
+
+   
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
+      background-color: var(--bg-primary);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+
+   
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      max-width: 600px;
+      background-color: var(--bg-secondary);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 1.75rem 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.3fr 1fr;
+        padding-top: 4.5rem;
+      }
+
+      .hero h1 {
+        font-size: 2.65rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-group.full-width {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo" aria-label="Suryansh Rai Home">Suryansh.dev</a>
+      <div class="nav-actions">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="hero" aria-labelledby="hero-heading">
+      <div>
+        <span class="hero-badge">Web Development Intern</span>
+        <h1 id="hero-heading">Building responsive, accessible web interfaces.</h1>
+        <p>
+          Hi, I'm Suryansh Rai. I design and build modern, mobile-first websites using semantic HTML5, CSS Grid, Flexbox, and clean JavaScript.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn-primary">Explore Projects</a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Core Technical Skills">
+        <h2>Core Architecture</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          Focused on clean layout systems, theme tokens, and cross-device compatibility.
+        </p>
+        <div class="tags">
+          <span class="tag">Semantic HTML5</span>
+          <span class="tag">CSS Grid</span>
+          <span class="tag">Flexbox</span>
+          <span class="tag">CSS Variables</span>
+          <span class="tag">Mobile-First</span>
+          <span class="tag">WCAG A11y</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Responsive two-dimensional layouts powered by CSS Grid and Flexbox.</p>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <h3>Semantic Portfolio Skeleton</h3>
+            <p>WCAG-compliant multi-section portfolio built with semantic landmarks, ARIA roles, and SEO meta tags.</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">Accessibility</span>
+            </div>
+            <a href="#contact" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Responsive CSS3 Architecture</h3>
+            <p>Adaptive multi-column showcase featuring dynamic light/dark CSS custom properties and mobile-first breakpoints.</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">CSS Grid</span>
+              <span class="tag">Flexbox</span>
+            </div>
+            <a href="#contact" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Interactive Task Tracker</h3>
+            <p>Client-side CRUD task manager with real-time filtering and persistent browser storage.</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">LocalStorage</span>
+            </div>
+            <a href="#contact" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title">Contact Me</h2>
+      <p class="section-subtitle">Have a project or internship opportunity? Send a message below.</p>
+
+      <form class="contact-form" action="#" method="post">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group full-width">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+
+        <div class="full-width">
+          <button type="submit" class="btn-primary">Send Message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Suryansh Rai. Built with Semantic HTML5 &amp; Advanced CSS3.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️ Light";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        themeToggle.textContent = "🌙 Dark";
+        localStorage.setItem("portfolio-theme", "light");
+      } else {
+        root.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "☀️ Light";
+        localStorage.setItem("portfolio-theme", "dark");
+      }
+    });
+  </script>
+</body>
+</html>
